@@ -1,5 +1,12 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
+# Allow filesystem scans enough time to complete on occasionally busy disks.
+scan_timeout = 1000
+# Python (especially mise-managed interpreters) can occasionally take over
+# 300 ms to start. One second prevents intermittent prompt warnings while
+# retaining a bounded prompt-render time.
+command_timeout = 1000
+
 format = """
 $directory\
 [](fg:#769ff0 bg:#394260)\
@@ -40,6 +47,7 @@ style = "bg:#394260"
 format = '[[ $symbol $branch ](fg:#769ff0 bg:#394260)]($style)'
 
 [git_status]
+disabled = true
 style = "bg:#394260"
 format = '[[($all_status$ahead_behind )](fg:#769ff0 bg:#394260)]($style)'
 modified = "M"
