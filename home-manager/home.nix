@@ -30,6 +30,13 @@
 
   programs.home-manager.enable = true;
 
+  programs.git.enable = true;
+
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
+  };
+
   programs.starship = {
     enable = true;
   };
