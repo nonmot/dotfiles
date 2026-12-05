@@ -16,6 +16,8 @@
     codex
     claude-code
     herdr
+    colima
+    docker-client
   ];
 
   home.file = {
