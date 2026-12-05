@@ -13,6 +13,9 @@
     terraform
     gh
     ripgrep
+    codex
+    claude-code
+    herdr
   ];
 
   home.file = {
