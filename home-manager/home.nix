@@ -56,6 +56,7 @@
 
   programs.yazi = {
     enable = true;
+    shellWrapperName = "yy";
   };
 
   programs.lazygit = {
@@ -69,4 +70,12 @@
   programs.btop = {
     enable = true;
   };
+
+  home.sessionVariables = {
+    PNPM_HOME = "${config.home.homeDirectory}/Library/pnpm";
+  };
+
+  home.sessionPath = [
+    "${config.home.homeDirectory}/Library/pnpm"
+  ];
 }

@@ -2,6 +2,7 @@ fish_add_path /usr/local/bin
 fish_add_path /opt/homebrew/bin
 fish_add_path /opt/homebrew/sbin
 fish_add_path /Applications/Obsidian.app/Contents/MacOS
+fish_add_path $HOME/.nix-profile/bin
 
 # 環境固有の設定を読み込む
 if test -f ~/.config/fish/local.fish
