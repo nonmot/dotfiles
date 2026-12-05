@@ -29,6 +29,6 @@
     in
     {
       homeConfigurations."nonakamotoya" = mkHome "nonakamotoya" [];
-      homeConfigurations."aa549998" = mkHome "aa549998" [ ./home-manager/podman.nix ];
+      homeConfigurations."mnonaka" = mkHome "mnonaka" [ ./home-manager/podman.nix ];
     };
 }
