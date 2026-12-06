@@ -18,6 +18,7 @@
     herdr
     colima
     docker-client
+    docker-credential-helpers
   ];
 
   home.file = {
