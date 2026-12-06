@@ -7,6 +7,7 @@
   home.stateVersion = "25.11"; # Please read the comment before changing.
 
   home.packages = with pkgs; [
+    cmake
     tree
     marp-cli
     pre-commit
