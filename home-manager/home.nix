@@ -17,12 +17,14 @@
     codex
     claude-code
     herdr
+    aerospace
     colima
     docker-client
     docker-credential-helpers
   ];
 
   home.file = {
+    ".aerospace.toml".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/aerospace.toml";
     ".config/gh/config.yml".source = ./gh/config.yml;
     ".claude/settings.json".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/home-manager/claude/settings.json";
     ".claude/keybindings.json".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/home-manager/claude/keybindings.json";
