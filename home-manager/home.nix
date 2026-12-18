@@ -18,6 +18,7 @@
     claude-code
     herdr
     aerospace
+    raycast
     colima
     docker-client
     docker-credential-helpers
