@@ -1,4 +1,4 @@
-{ config, pkgs, username, ... }:
+{ config, lib, pkgs, username, ... }:
 
 {
   home.username = username;
@@ -19,10 +19,24 @@
     herdr
     aerospace
     raycast
+    _1password-cli
     colima
     docker-client
     docker-credential-helpers
   ];
+
+  # 1Password refuses to launch from ~/Applications/Home Manager Apps.
+  home.activation.install1Password = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    (
+      src="${pkgs._1password-gui}/Applications/1Password.app"
+      dest="/Applications/1Password.app"
+      if [[ ! -e "$dest" && ! -L "$dest" ]]; then
+        run /usr/bin/ditto "$src" "$dest"
+      elif ! /usr/bin/cmp -s "$src/Contents/Info.plist" "$dest/Contents/Info.plist"; then
+        echo "Existing 1Password differs from the Nix package. Leaving $dest unchanged." >&2
+      fi
+    )
+  '';
 
   home.file = {
     ".aerospace.toml".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/aerospace.toml";
