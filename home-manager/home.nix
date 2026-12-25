@@ -16,6 +16,7 @@
     ripgrep
     codex
     claude-code
+    opencode
     herdr
     ghostty-bin
     aerospace
@@ -48,6 +49,7 @@
   };
 
   xdg.configFile."starship.toml".source = ./starship/starship.toml;
+  xdg.configFile."herdr/config.toml".source = ./herdr/config.toml;
 
   programs.home-manager.enable = true;
 
