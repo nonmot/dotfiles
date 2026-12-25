@@ -16,6 +16,7 @@
     ripgrep
     codex
     claude-code
+    opencode
     herdr
     colima
     docker-client
@@ -29,6 +30,7 @@
   };
 
   xdg.configFile."starship.toml".source = ./starship/starship.toml;
+  xdg.configFile."herdr/config.toml".source = ./herdr/config.toml;
 
   programs.home-manager.enable = true;
 
