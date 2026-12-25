@@ -13,6 +13,7 @@
     pre-commit
     terraform
     gh
+    ghq
     ripgrep
     codex
     claude-code
