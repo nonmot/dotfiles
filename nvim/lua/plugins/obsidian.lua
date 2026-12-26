@@ -1,22 +1,18 @@
-local vault_path = vim.loop.os_getenv("OBSIDIAN_DIR")
-local personal_path = vim.loop.os_getenv("OBSIDIAN_PERSONAL_DIR")
+local workspaces = {}
 
-local workspaces = {
-	{
-		name = "main",
-		path = vault_path,
-	},
-}
-
-if personal_path then
-	table.insert(workspaces, {
-		name = "personal",
-		path = personal_path,
-	})
+local function add_workspace(name, env_var)
+	local path = vim.loop.os_getenv(env_var)
+	if path and path ~= "" and vim.fn.isdirectory(vim.fn.expand(path)) == 1 then
+		table.insert(workspaces, { name = name, path = path })
+	end
 end
+
+add_workspace("main", "OBSIDIAN_DIR")
+add_workspace("personal", "OBSIDIAN_PERSONAL_DIR")
 
 return {
 	"epwalsh/obsidian.nvim",
+	cond = #workspaces > 0,
 	version = "*", -- recommended, use latest release instead of latest commit
 	event = { "BufReadPre *.md", "BufNewFile *.md" },
 	dependencies = {
