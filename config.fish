@@ -23,3 +23,4 @@ abbr lg "lazygit"
 abbr y "yazi"
 abbr ghe "GH_HOST=github.ibm.com gh"
 abbr tdn --function today_weekly_note
+abbr -a ffg 'set -l repo (ghq list --full-path | fzf --reverse); and test -n "$repo"; and cd -- "$repo"'
