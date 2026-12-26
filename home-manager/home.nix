@@ -87,6 +87,8 @@
     enable = true;
   };
 
+  xdg.configFile."mise/config.toml".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/mise-config.toml";
+
   programs.mise = {
     enable = true;
   };
